@@ -34,10 +34,14 @@
       state.dialogue = r.dialogue;
       // Clear of the chart table so her full silhouette reads.
       state.mira = { x: 330, y: 455 };
+      // Verb bar shows the exact pairing that opened this dialogue.
+      state.selected = 'fragment';
+      ui.hover = 'bram';
     } else if (q === 'jetty') {
       chain(state, 'jetty');
       state.dialogue = { speaker: 'Mira', name: 'Mira', text: 'The needle steadies — and there it is, the tide-lens, polished smooth by the sea. Got it.', memory: null };
-      state.mira = { x: 560, y: 460 };
+      // A step right so her taller silhouette clears the Tide-Pools label.
+      state.mira = { x: 610, y: 465 };
     } else if (q === 'roof') {
       chain(state, 'roof');
       state.dialogue = { speaker: 'Mira', name: 'Mira', text: 'The lens seats with a click, and the torn chart fits beneath it like it never left. The chart is restored.', memory: null };
