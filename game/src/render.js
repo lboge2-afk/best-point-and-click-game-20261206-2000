@@ -115,6 +115,9 @@
     c.fillStyle = '#3a2a1a'; // hair
     c.beginPath(); c.arc(0, -60, 8, Math.PI, 0); c.fill();
     c.fillRect(-8, -62, 16, 4);
+    c.beginPath(); c.arc(-9, -58, 4, 0, 7); c.fill(); // hair bun
+    c.fillStyle = '#a02c2c'; // second scarf tail, fluttering
+    c.beginPath(); c.moveTo(-11, -44); c.lineTo(-18, -34); c.lineTo(-13, -30); c.lineTo(-8, -42); c.closePath(); c.fill();
     c.restore();
   }
   // Bram: tall, grey coat, wide hat, white beard.
@@ -125,8 +128,19 @@
     c.beginPath(); c.ellipse(0, 2, 20, 6, 0, 0, 7); c.fill();
     c.fillStyle = '#4a4238'; // grey-brown coat
     rr(c, -13, -86, 26, 86, 9); c.fill();
+    c.fillStyle = '#5d5346'; // coat collar
+    c.beginPath(); c.moveTo(-10, -86); c.lineTo(0, -78); c.lineTo(10, -86); c.lineTo(6, -92); c.lineTo(-6, -92); c.closePath(); c.fill();
+    c.fillStyle = '#2c241c'; // coat buttons
+    c.beginPath(); c.arc(0, -66, 2, 0, 7); c.arc(0, -52, 2, 0, 7); c.arc(0, -38, 2, 0, 7); c.fill();
+    c.strokeStyle = '#3d2f1e'; c.lineWidth = 2; // belt line
+    c.beginPath(); c.moveTo(-12, -28); c.lineTo(12, -28); c.stroke();
     c.fillStyle = '#e8e2d2'; // beard
     c.beginPath(); c.moveTo(-7, -68); c.lineTo(7, -68); c.lineTo(0, -52); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(190,180,160,0.7)'; // beard under-layer
+    c.beginPath(); c.moveTo(-5, -66); c.lineTo(5, -66); c.lineTo(0, -56); c.closePath(); c.fill();
+    c.strokeStyle = '#2c1e12'; c.lineWidth = 3; // walking stick
+    c.beginPath(); c.moveTo(16, -84); c.lineTo(18, 0); c.stroke();
+    c.fillStyle = '#8a6b3a'; c.beginPath(); c.arc(16, -86, 4, 0, 7); c.fill();
     c.fillStyle = '#d9b48a'; // face
     c.beginPath(); c.arc(0, -92, 9, 0, 7); c.fill();
     c.fillStyle = '#3d2f1e'; // wide hat
@@ -140,32 +154,53 @@
     sky(c, [[0, '#7a4a30'], [0.55, '#c98a4b'], [1, '#e8b878']]);
     // Back wall first; the window is cut into it.
     washV(c, 0, 44, W, 240, [[0, '#6b4429'], [0.6, '#5d3a24'], [1, '#452a1a']]);
+    // Broken colour: overlapping translucent washes so the wall is never
+    // one flat tone — warm amber top-left, cool mauve right, deep umber low.
+    glow(c, 220, 110, 260, 'rgba(232,170,90,0.14)', 'rgba(232,170,90,0)');
+    glow(c, 860, 140, 280, 'rgba(120,90,130,0.12)', 'rgba(120,90,130,0)');
+    glow(c, 520, 260, 320, 'rgba(60,32,16,0.18)', 'rgba(60,32,16,0)');
     c.fillStyle = '#6d452c';
     c.fillRect(0, 280, W, 8);
-    // Sea + ferry, visible through the window opening.
+    // Sea + ferry, visible through the arched window opening.
+    c.save();
+    c.beginPath();
+    c.moveTo(430, 220); c.lineTo(430, 110);
+    c.quadraticCurveTo(520, 62, 610, 110);
+    c.lineTo(610, 220); c.closePath();
+    c.clip();
     c.fillStyle = '#3f6a72';
-    c.fillRect(434, 94, 172, 122);
+    c.fillRect(430, 60, 180, 160);
     // Distant harbour rooftops through the haze.
     c.fillStyle = 'rgba(46,74,80,0.85)';
     c.fillRect(448, 150, 60, 34); c.fillRect(520, 140, 70, 44);
     c.fillStyle = 'rgba(232,184,120,0.7)';
     c.fillRect(462, 162, 8, 10); c.fillRect(540, 152, 8, 10);
     c.fillStyle = '#e8b878';
-    c.fillRect(434, 94, 172, 12);
+    c.fillRect(430, 60, 180, 14);
     c.fillStyle = '#2c2a26';
     c.fillRect(480, 176, 70, 16); // ferry hull
     c.fillRect(505, 160, 8, 16); // mast
     c.fillStyle = '#f2e6cf';
     c.fillRect(508, 158, 16, 10); // sail
-    // Window frame.
+    c.restore();
+    // Window frame, following the arch.
     c.strokeStyle = '#3a2415'; c.lineWidth = 8;
-    c.strokeRect(430, 90, 180, 130);
-    c.beginPath(); c.moveTo(520, 90); c.lineTo(520, 220); c.moveTo(430, 155); c.lineTo(610, 155); c.stroke();
+    c.beginPath();
+    c.moveTo(430, 220); c.lineTo(430, 110);
+    c.quadraticCurveTo(520, 62, 610, 110);
+    c.lineTo(610, 220); c.closePath();
+    c.stroke();
+    c.beginPath(); c.moveTo(520, 76); c.lineTo(520, 220); c.moveTo(430, 155); c.lineTo(610, 155); c.stroke();
     // Two framed wall charts for richness.
     c.fillStyle = '#3a2415'; c.fillRect(250, 110, 110, 80);
     c.fillStyle = '#e8dcc0'; c.fillRect(258, 118, 94, 64);
     c.strokeStyle = '#7a5a3a'; c.lineWidth = 1.5;
     c.beginPath(); c.moveTo(266, 130); c.bezierCurveTo(300, 160, 320, 140, 344, 168); c.stroke();
+    // Curled bottom-right corner on the hanging chart.
+    c.fillStyle = '#cbb98f';
+    c.beginPath(); c.moveTo(336, 182); c.lineTo(352, 182); c.lineTo(352, 164); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(60,40,20,0.5)'; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(336, 182); c.lineTo(352, 164); c.stroke();
     c.fillStyle = '#3a2415'; c.fillRect(660, 200, 90, 66);
     c.fillStyle = '#d8c8a0'; c.fillRect(667, 207, 76, 52);
     c.strokeStyle = '#5a4a3a'; c.beginPath(); c.moveTo(672, 250); c.lineTo(738, 214); c.stroke();
@@ -177,6 +212,7 @@
     c.fillStyle = '#7a8a5a'; c.fillRect(840, 250, 12, 18);
     c.fillStyle = '#8a5a3a'; c.fillRect(868, 250, 12, 18);
     c.strokeStyle = '#a08a5a'; c.lineWidth = 3;
+    c.beginPath(); c.arc(150, 468, 20, 0, 7); c.stroke();
     c.beginPath(); c.arc(150, 468, 14, 0, 7); c.stroke();
     c.beginPath(); c.arc(150, 468, 8, 0, 7); c.stroke();
     // Ink shelf.
@@ -184,8 +220,12 @@
     c.fillRect(820, 120, 120, 150);
     for (var i = 0; i < 3; i++) {
       c.fillStyle = '#6d452c'; c.fillRect(828, 140 + i * 48, 104, 8);
+      // Round ink jars, not boxes.
       c.fillStyle = ['#31435c', '#5c2e2e', '#2e4a2e'][i];
-      c.fillRect(836 + i * 30, 118 + i * 48, 16, 22);
+      c.beginPath(); c.arc(844 + i * 30, 130 + i * 48, 10, 0, 7); c.fill();
+      c.fillRect(841 + i * 30, 116 + i * 48, 6, 6);
+      c.fillStyle = 'rgba(255,240,210,0.35)'; // glass highlight
+      c.beginPath(); c.arc(841 + i * 30, 127 + i * 48, 3, 0, 7); c.fill();
     }
     // Lantern hook.
     c.strokeStyle = '#2c1e12'; c.lineWidth = 4;
@@ -198,9 +238,19 @@
     glow(c, 150, 220, 95, 'rgba(255,200,90,0.20)', 'rgba(255,180,60,0)');
     // Floor.
     washV(c, 0, 440, W, 108, [[0, '#8a5f36'], [1, '#5e3c20']]);
+    // Broken colour on the floor: warm ochre patch left, cool shadow right.
+    glow(c, 200, 500, 220, 'rgba(220,160,80,0.13)', 'rgba(220,160,80,0)');
+    glow(c, 850, 500, 240, 'rgba(40,24,40,0.16)', 'rgba(40,24,40,0)');
     c.fillStyle = '#6a4526';
     for (var f = 0; f < 8; f++) c.fillRect(0, 452 + f * 12, W, 2);
-    // Chart table: the focal point.
+    // Chart table: the focal point. A hanging lamp throws the warmest
+    // light in the room onto it, so the eye lands here first.
+    c.strokeStyle = '#2c1e12'; c.lineWidth = 3; // lamp cord
+    c.beginPath(); c.moveTo(512, 44); c.lineTo(512, 138); c.stroke();
+    c.fillStyle = '#3d2f1e'; // lamp shade
+    c.beginPath(); c.moveTo(492, 138); c.lineTo(532, 138); c.lineTo(542, 162); c.lineTo(482, 162); c.closePath(); c.fill();
+    c.fillStyle = '#ffd76a'; c.beginPath(); c.arc(512, 166, 7, 0, 7); c.fill();
+    glow(c, 512, 360, 210, 'rgba(255,205,110,0.22)', 'rgba(255,190,90,0)');
     c.fillStyle = '#3a2415'; c.fillRect(392, 420, 240, 16); // table top edge
     c.fillStyle = '#8a5a30'; c.fillRect(380, 300, 264, 120);
     c.fillStyle = '#a06a38'; c.fillRect(380, 300, 264, 10);
@@ -210,6 +260,20 @@
     c.beginPath(); c.moveTo(425, 330); c.bezierCurveTo(470, 360, 500, 340, 545, 385); c.stroke();
     c.beginPath(); c.moveTo(425, 385); c.bezierCurveTo(470, 350, 510, 380, 545, 340); c.stroke();
     c.fillStyle = '#c33'; c.beginPath(); c.arc(540, 330, 5, 0, 7); c.fill();
+    // Compass rose, bottom-left of the chart.
+    c.strokeStyle = '#5a4a3a'; c.lineWidth = 1;
+    c.beginPath(); c.arc(432, 382, 9, 0, 7); c.stroke();
+    c.beginPath(); c.moveTo(432, 370); c.lineTo(432, 394); c.moveTo(420, 382); c.lineTo(444, 382); c.stroke();
+    c.beginPath(); c.moveTo(432, 373); c.lineTo(435, 382); c.lineTo(432, 391); c.lineTo(429, 382); c.closePath(); c.fill();
+    // Tide marks along the chart's bottom edge.
+    c.strokeStyle = '#7a5a3a'; c.lineWidth = 1;
+    for (var tm = 0; tm < 3; tm++) {
+      c.beginPath(); c.moveTo(470 + tm * 24, 394);
+      c.quadraticCurveTo(476 + tm * 24, 390, 482 + tm * 24, 394);
+      c.quadraticCurveTo(488 + tm * 24, 398, 494 + tm * 24, 394); c.stroke();
+    }
+    // Two tiny annotation ticks near the red mark.
+    c.beginPath(); c.moveTo(520, 322); c.lineTo(528, 322); c.moveTo(524, 318); c.lineTo(524, 326); c.stroke();
     if (!S.hasItem(s, 'fragment')) {
       c.fillStyle = '#f2e8d0'; c.save(); c.translate(470, 396); c.rotate(-0.2);
       c.fillRect(-14, -8, 28, 16); c.restore();
