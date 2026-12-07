@@ -13,7 +13,7 @@
   S.bramLine = function (s) {
     if (s.flags.ended) return 'The ferry answers! You did it, cartographer. Saltwind owes you a chart — and a story.';
     if (s.flags.lensFound) return 'You found the lens! Fit it to the signal frame on the roof, with the torn chart — then light the lantern.';
-    if (s.flags.showedFragment) return "That torn corner — aye, that's ours. The tide-lens washed up in the jetty pools. Your compass will find it where eyes can't.";
+    if (s.flags.showedFragment) return "You found our torn corner under the brass ruler — aye, that's ours. The tide-lens washed up in the jetty pools; take the brass compass, and it will find it where eyes can't.";
     return 'Evening, Mira. The tide took the chart — the ferry sails blind tonight. Find what the sea stole, and bring it back to me.';
   };
 
