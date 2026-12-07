@@ -88,18 +88,28 @@
     c.fillStyle = g;
     c.fillRect(0, 44, W, 504);
   }
-  // Mira: dark coat, red scarf — readable by silhouette at a glance.
+  // Mira: dark coat, red scarf, satchel, boots — readable by silhouette at
+  // a glance. Drawn 1.5x so she is a real figure next to Bram, not a stick.
   function drawMira(c, x, y, t, walking) {
     var bob = walking ? Math.sin(t * 10) * 2 : Math.sin(t * 2) * 0.8;
     c.save();
     c.translate(x, y + bob);
+    c.scale(1.5, 1.5);
     c.fillStyle = 'rgba(0,0,0,0.3)';
     c.beginPath(); c.ellipse(0, 2, 16, 5, 0, 0, 7); c.fill();
     c.fillStyle = '#2b3242'; // coat
     rr(c, -9, -52, 18, 52, 7); c.fill();
+    c.fillStyle = '#1c1410'; // boots at the coat hem
+    c.fillRect(-9, -8, 8, 8);
+    c.fillRect(1, -8, 8, 8);
+    c.fillStyle = '#6d452c'; // satchel on her left hip
+    rr(c, -21, -34, 12, 16, 3); c.fill();
+    c.strokeStyle = '#4a2c18'; c.lineWidth = 2; // satchel strap
+    c.beginPath(); c.moveTo(6, -48); c.lineTo(-14, -28); c.stroke();
     c.fillStyle = '#c33'; // red scarf
     c.fillRect(-10, -50, 20, 7);
     c.fillRect(6, -46, 5, 14);
+    c.fillRect(-11, -46, 4, 10);
     c.fillStyle = '#e8c39a'; // head
     c.beginPath(); c.arc(0, -58, 8, 0, 7); c.fill();
     c.fillStyle = '#3a2a1a'; // hair
@@ -417,16 +427,19 @@
     }
   }
 
+  // Context verb bar: names the exact action-object pairing under the
+  // cursor, top-entry style ("Use Compass · Tide-Pools"). When no pairing
+  // is active it falls back to the generic controls hint.
   function verbBar(c, s, ui) {
     var text = 'Walk / Act — Click to stride · Right-Click: Examine · Keys [1-6]: Select item';
     if (ui.hover) {
       var h = S.hotspot(s.scene, ui.hover);
-      var sel = S.itemName(s, s.selected);
-      if (h.kind === 'exit') text = 'Go to ' + h.label + ' — Click to stride';
-      else if (h.kind === 'talk') text = 'Talk to ' + h.label + ' — Click to stride';
-      else if (h.kind === 'take') text = 'Take the ' + h.label + ' — Click to stride';
-      else text = 'Use ' + sel + ' — ' + h.label;
-      text += '  ·  RMB Examine';
+      var short = (S.ITEMS[s.selected] || {}).short || '';
+      if (h.kind === 'exit') text = 'Go to ' + h.label;
+      else if (h.kind === 'talk') text = (s.selected === 'fragment' ? 'Show Torn Fragment · ' : 'Talk to ') + h.label;
+      else if (h.kind === 'take') text = 'Take the ' + h.label;
+      else if (h.kind === 'look') text = 'Examine ' + h.label;
+      else text = 'Use ' + short + ' · ' + h.label;
     }
     c.font = '600 13px system-ui, sans-serif';
     var w = c.measureText(text).width + 24;
