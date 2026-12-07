@@ -153,13 +153,13 @@
   function drawShop(c, s, ui) {
     sky(c, [[0, '#7a4a30'], [0.55, '#c98a4b'], [1, '#e8b878']]);
     // Back wall first; the window is cut into it.
-    washV(c, 0, 44, W, 240, [[0, '#6b4429'], [0.6, '#5d3a24'], [1, '#452a1a']]);
+    washV(c, 0, 44, W, 240, [[0, '#8a5a33'], [0.6, '#7a4c2a'], [1, '#5d3a20']]);
     // Broken colour: overlapping translucent washes so the wall is never
-    // one flat tone — warm amber top-left, cool mauve right, deep umber low.
-    glow(c, 220, 110, 260, 'rgba(232,170,90,0.14)', 'rgba(232,170,90,0)');
-    glow(c, 860, 140, 280, 'rgba(120,90,130,0.12)', 'rgba(120,90,130,0)');
-    glow(c, 520, 260, 320, 'rgba(60,32,16,0.18)', 'rgba(60,32,16,0)');
-    c.fillStyle = '#6d452c';
+    // one flat tone — warm amber top-left, warm rose right, soft umber low.
+    glow(c, 220, 110, 260, 'rgba(232,170,90,0.22)', 'rgba(232,170,90,0)');
+    glow(c, 860, 140, 280, 'rgba(150,100,90,0.10)', 'rgba(150,100,90,0)');
+    glow(c, 520, 260, 320, 'rgba(60,32,16,0.10)', 'rgba(60,32,16,0)');
+    c.fillStyle = '#8a5f36';
     c.fillRect(0, 280, W, 8);
     // Sea + ferry, visible through the arched window opening.
     c.save();
@@ -235,14 +235,25 @@
       c.fillStyle = '#f7c948'; c.beginPath(); c.arc(150, 220, 7, 0, 7); c.fill();
     }
     // Warm lamp glow around the hook.
-    glow(c, 150, 220, 95, 'rgba(255,200,90,0.20)', 'rgba(255,180,60,0)');
+    glow(c, 150, 220, 120, 'rgba(255,200,90,0.30)', 'rgba(255,180,60,0)');
     // Floor.
-    washV(c, 0, 440, W, 108, [[0, '#8a5f36'], [1, '#5e3c20']]);
-    // Broken colour on the floor: warm ochre patch left, cool shadow right.
-    glow(c, 200, 500, 220, 'rgba(220,160,80,0.13)', 'rgba(220,160,80,0)');
-    glow(c, 850, 500, 240, 'rgba(40,24,40,0.16)', 'rgba(40,24,40,0)');
+    washV(c, 0, 440, W, 108, [[0, '#a87a48'], [1, '#7a5228']]);
+    // Broken colour on the floor: warm ochre patch left, soft warm shadow right.
+    glow(c, 200, 500, 220, 'rgba(220,160,80,0.20)', 'rgba(220,160,80,0)');
+    glow(c, 850, 500, 240, 'rgba(60,32,24,0.08)', 'rgba(60,32,24,0)');
     c.fillStyle = '#6a4526';
     for (var f = 0; f < 8; f++) c.fillRect(0, 452 + f * 12, W, 2);
+    // Warm light shaft from the Harbour Window, slanting down across the
+    // floor — the room's second light source. Drawn before the table so
+    // the table occludes its middle, like real light.
+    var shaft = c.createLinearGradient(0, 220, 0, 548);
+    shaft.addColorStop(0, 'rgba(255,205,120,0.16)');
+    shaft.addColorStop(1, 'rgba(255,205,120,0.03)');
+    c.fillStyle = shaft;
+    c.beginPath();
+    c.moveTo(448, 220); c.lineTo(600, 220);
+    c.lineTo(664, 548); c.lineTo(392, 548);
+    c.closePath(); c.fill();
     // Chart table: the focal point. A hanging lamp throws the warmest
     // light in the room onto it, so the eye lands here first.
     c.strokeStyle = '#2c1e12'; c.lineWidth = 3; // lamp cord
@@ -250,7 +261,8 @@
     c.fillStyle = '#3d2f1e'; // lamp shade
     c.beginPath(); c.moveTo(492, 138); c.lineTo(532, 138); c.lineTo(542, 162); c.lineTo(482, 162); c.closePath(); c.fill();
     c.fillStyle = '#ffd76a'; c.beginPath(); c.arc(512, 166, 7, 0, 7); c.fill();
-    glow(c, 512, 360, 210, 'rgba(255,205,110,0.22)', 'rgba(255,190,90,0)');
+    glow(c, 512, 360, 280, 'rgba(255,205,110,0.34)', 'rgba(255,190,90,0)');
+    glow(c, 512, 380, 350, 'rgba(255,195,100,0.12)', 'rgba(255,195,100,0)');
     c.fillStyle = '#3a2415'; c.fillRect(392, 420, 240, 16); // table top edge
     c.fillStyle = '#8a5a30'; c.fillRect(380, 300, 264, 120);
     c.fillStyle = '#a06a38'; c.fillRect(380, 300, 264, 10);
