@@ -32,7 +32,8 @@
       chain(state, 'cover');
       var r = S.act(state, { type: 'use', item: 'fragment', hotspot: 'bram' });
       state.dialogue = r.dialogue;
-      state.mira = { x: 470, y: 440 };
+      // Clear of the chart table so her full silhouette reads.
+      state.mira = { x: 330, y: 455 };
     } else if (q === 'jetty') {
       chain(state, 'jetty');
       state.dialogue = { speaker: 'Mira', name: 'Mira', text: 'The needle steadies — and there it is, the tide-lens, polished smooth by the sea. Got it.', memory: null };
