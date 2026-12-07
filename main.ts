@@ -2,7 +2,7 @@
 // Copies game/ and screenshots/ into the output directory and writes
 // /output/dossier.json with buildDossier from the kit's vendor library.
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output.
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -18,7 +18,10 @@ const CAPS = {
   game_path_max_bytes: 1000,
 };
 
-rmSync(OUT, { recursive: true, force: true });
+// /output is a mount point in the grader: never remove it itself, only clear the entries inside it.
+if (existsSync(OUT)) {
+  for (const e of readdirSync(OUT)) rmSync(join(OUT, e), { recursive: true, force: true });
+}
 mkdirSync(join(OUT, 'game'), { recursive: true });
 mkdirSync(join(OUT, 'screenshots'), { recursive: true });
 cpSync(join(REPO_ROOT, 'game'), join(OUT, 'game'), { recursive: true });
