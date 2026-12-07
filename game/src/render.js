@@ -58,6 +58,36 @@
     }
     c.globalAlpha = 1;
   }
+  // Painterly helpers: gradient washes, glows, grain and vignette.
+  // All deterministic (fixed arithmetic, no Math.random) so every render matches.
+  function washV(c, x, y, w, h, stops) {
+    var g = c.createLinearGradient(0, y, 0, y + h);
+    for (var i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
+    c.fillStyle = g;
+    c.fillRect(x, y, w, h);
+  }
+  function glow(c, x, y, r, inner, outer) {
+    var g = c.createRadialGradient(x, y, 2, x, y, r);
+    g.addColorStop(0, inner);
+    g.addColorStop(1, outer);
+    c.fillStyle = g;
+    c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+  }
+  function grain(c) {
+    for (var i = 0; i < 1100; i++) {
+      var x = (i * 137) % W;
+      var y = 44 + ((i * 89) % 504);
+      c.fillStyle = (i % 3 === 0) ? 'rgba(255,240,210,0.04)' : 'rgba(0,0,0,0.05)';
+      c.fillRect(x, y, 2, 1);
+    }
+  }
+  function vignette(c) {
+    var g = c.createRadialGradient(W / 2, 296, 240, W / 2, 296, 620);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(1, 'rgba(10,6,4,0.30)');
+    c.fillStyle = g;
+    c.fillRect(0, 44, W, 504);
+  }
   // Mira: dark coat, red scarf — readable by silhouette at a glance.
   function drawMira(c, x, y, t, walking) {
     var bob = walking ? Math.sin(t * 10) * 2 : Math.sin(t * 2) * 0.8;
@@ -99,13 +129,17 @@
   function drawShop(c, s, ui) {
     sky(c, [[0, '#7a4a30'], [0.55, '#c98a4b'], [1, '#e8b878']]);
     // Back wall first; the window is cut into it.
-    c.fillStyle = '#5d3a24';
-    c.fillRect(0, 44, W, 240);
+    washV(c, 0, 44, W, 240, [[0, '#6b4429'], [0.6, '#5d3a24'], [1, '#452a1a']]);
     c.fillStyle = '#6d452c';
     c.fillRect(0, 280, W, 8);
     // Sea + ferry, visible through the window opening.
     c.fillStyle = '#3f6a72';
     c.fillRect(434, 94, 172, 122);
+    // Distant harbour rooftops through the haze.
+    c.fillStyle = 'rgba(46,74,80,0.85)';
+    c.fillRect(448, 150, 60, 34); c.fillRect(520, 140, 70, 44);
+    c.fillStyle = 'rgba(232,184,120,0.7)';
+    c.fillRect(462, 162, 8, 10); c.fillRect(540, 152, 8, 10);
     c.fillStyle = '#e8b878';
     c.fillRect(434, 94, 172, 12);
     c.fillStyle = '#2c2a26';
@@ -125,6 +159,16 @@
     c.fillStyle = '#3a2415'; c.fillRect(660, 200, 90, 66);
     c.fillStyle = '#d8c8a0'; c.fillRect(667, 207, 76, 52);
     c.strokeStyle = '#5a4a3a'; c.beginPath(); c.moveTo(672, 250); c.lineTo(738, 214); c.stroke();
+    // Hanging rolled charts, jars on the shelf, coiled rope by the door.
+    c.fillStyle = '#e8dcc0';
+    c.fillRect(160, 100, 16, 70); c.fillRect(196, 108, 16, 62);
+    c.fillStyle = '#8a6b3a'; c.fillRect(160, 100, 16, 6); c.fillRect(196, 108, 16, 6);
+    c.fillStyle = '#c33'; c.fillRect(160, 164, 16, 4); c.fillRect(196, 164, 16, 4);
+    c.fillStyle = '#7a8a5a'; c.fillRect(840, 250, 12, 18);
+    c.fillStyle = '#8a5a3a'; c.fillRect(868, 250, 12, 18);
+    c.strokeStyle = '#a08a5a'; c.lineWidth = 3;
+    c.beginPath(); c.arc(150, 468, 14, 0, 7); c.stroke();
+    c.beginPath(); c.arc(150, 468, 8, 0, 7); c.stroke();
     // Ink shelf.
     c.fillStyle = '#4a2c18';
     c.fillRect(820, 120, 120, 150);
@@ -140,8 +184,10 @@
       c.fillStyle = '#2c2a26'; rr(c, 136, 200, 28, 40, 6); c.fill();
       c.fillStyle = '#f7c948'; c.beginPath(); c.arc(150, 220, 7, 0, 7); c.fill();
     }
+    // Warm lamp glow around the hook.
+    glow(c, 150, 220, 95, 'rgba(255,200,90,0.20)', 'rgba(255,180,60,0)');
     // Floor.
-    c.fillStyle = '#7a5230'; c.fillRect(0, 440, W, 108);
+    washV(c, 0, 440, W, 108, [[0, '#8a5f36'], [1, '#5e3c20']]);
     c.fillStyle = '#6a4526';
     for (var f = 0; f < 8; f++) c.fillRect(0, 452 + f * 12, W, 2);
     // Chart table: the focal point.
@@ -176,9 +222,10 @@
   function drawJetty(c, s, ui) {
     sky(c, [[0, '#4a3a5c'], [0.5, '#b06a4a'], [1, '#e8a868']]);
     sun(c, 800, 150, 60, '#ffb84d');
+    // Dusk glow hanging over the low sun.
+    glow(c, 800, 150, 220, 'rgba(255,170,80,0.22)', 'rgba(255,150,60,0)');
     // Sea with moving waves.
-    c.fillStyle = '#33565e';
-    c.fillRect(0, 220, W, 120);
+    washV(c, 0, 220, W, 120, [[0, '#3d6a72'], [0.6, '#33565e'], [1, '#24444c']]);
     c.strokeStyle = 'rgba(240,220,180,0.5)'; c.lineWidth = 2;
     for (var r = 0; r < 4; r++) {
       c.beginPath();
@@ -201,10 +248,22 @@
     c.beginPath(); c.moveTo(720, 440); c.lineTo(920, 440); c.lineTo(890, 470); c.lineTo(750, 470); c.closePath(); c.fill();
     c.fillStyle = '#7a5230'; c.fillRect(740, 420, 160, 12);
     // Jetty planks.
-    c.fillStyle = '#6d452c'; c.fillRect(0, 380, W, 168);
+    washV(c, 0, 380, W, 168, [[0, '#7a5233'], [1, '#4a2c18']]);
     c.fillStyle = '#5a3a22';
     for (var p = 0; p < 12; p++) c.fillRect(p * 88, 380, 3, 168);
     c.fillStyle = '#4a2c18'; c.fillRect(0, 380, W, 10);
+    // Crates stacked by the cave, gulls overhead, rope coil on the planks.
+    c.fillStyle = '#6d452c'; c.fillRect(250, 420, 44, 40); c.fillRect(262, 380, 40, 40);
+    c.strokeStyle = '#4a2c18'; c.lineWidth = 2;
+    c.strokeRect(250, 420, 44, 40); c.strokeRect(262, 380, 40, 40);
+    c.strokeStyle = 'rgba(240,230,210,0.85)';
+    for (var g = 0; g < 3; g++) {
+      var gx = 320 + g * 90, gy = 96 + g * 22;
+      c.beginPath(); c.moveTo(gx - 10, gy); c.quadraticCurveTo(gx - 4, gy - 7, gx, gy); c.quadraticCurveTo(gx + 4, gy - 7, gx + 10, gy); c.stroke();
+    }
+    c.strokeStyle = '#a08a5a'; c.lineWidth = 3;
+    c.beginPath(); c.arc(690, 490, 13, 0, 7); c.stroke();
+    c.beginPath(); c.arc(690, 490, 7, 0, 7); c.stroke();
     // Tide-pools: dark ellipses, one glinting.
     c.fillStyle = '#1e3a42';
     c.beginPath(); c.ellipse(480, 430, 90, 26, 0, 0, 7); c.fill();
@@ -224,16 +283,32 @@
     sky(c, [[0, '#141a30'], [0.55, '#3a2c50'], [1, '#8a4a4a']]);
     stars(c, ui.t);
     sun(c, 180, 420, 46, '#ff9a5c'); // low moon over the rooftops
+    // Cool moon glow.
+    glow(c, 180, 420, 150, 'rgba(190,205,255,0.20)', 'rgba(160,180,255,0)');
+    // Distant rooftops in haze, behind the near ones.
+    c.fillStyle = 'rgba(90,70,110,0.55)';
+    c.beginPath(); c.moveTo(0, 548); c.lineTo(0, 470); c.lineTo(120, 470); c.lineTo(120, 445); c.lineTo(300, 445); c.lineTo(300, 480); c.lineTo(520, 480); c.lineTo(520, 450); c.lineTo(760, 450); c.lineTo(760, 475); c.lineTo(W, 475); c.lineTo(W, 548); c.closePath(); c.fill();
     // Rooftops below.
-    c.fillStyle = '#241a26';
+    var rg = c.createLinearGradient(0, 400, 0, 548);
+    rg.addColorStop(0, '#2e2233'); rg.addColorStop(1, '#1a121c');
+    c.fillStyle = rg;
     c.beginPath(); c.moveTo(0, 548); c.lineTo(0, 430); c.lineTo(180, 430); c.lineTo(180, 400); c.lineTo(360, 400); c.lineTo(360, 460); c.lineTo(640, 460); c.lineTo(640, 420); c.lineTo(860, 420); c.lineTo(860, 470); c.lineTo(W, 470); c.lineTo(W, 548); c.closePath(); c.fill();
     c.fillStyle = '#e8a868';
     for (var w = 0; w < 10; w++) {
       var wx = 40 + w * 100, wy = 440 + (w % 3) * 12;
       if (wx < 340 || wx > 660) { c.fillRect(wx, wy, 14, 18); }
     }
+    // Chimney pots on the near rooftops + a laundry line.
+    c.fillStyle = '#3a2620';
+    c.fillRect(60, 396, 18, 34); c.fillRect(84, 402, 14, 28);
+    c.fillRect(700, 392, 18, 28); c.fillRect(724, 398, 14, 22);
+    c.strokeStyle = 'rgba(232,220,200,0.75)'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(640, 430); c.lineTo(860, 420); c.stroke();
+    c.fillStyle = '#c33'; c.beginPath(); c.moveTo(690, 428); c.lineTo(706, 427); c.lineTo(698, 448); c.closePath(); c.fill();
+    c.fillStyle = '#e8dcc0'; c.beginPath(); c.moveTo(740, 426); c.lineTo(756, 425); c.lineTo(748, 446); c.closePath(); c.fill();
+    c.fillStyle = '#4a7a8a'; c.beginPath(); c.moveTo(790, 424); c.lineTo(806, 423); c.lineTo(798, 444); c.closePath(); c.fill();
     // Roof floor.
-    c.fillStyle = '#4a3423'; c.fillRect(0, 470, W, 78);
+    washV(c, 0, 470, W, 78, [[0, '#5a4030'], [1, '#33241a']]);
     c.fillStyle = '#3a2818';
     for (var t = 0; t < 10; t++) c.fillRect(0, 478 + t * 7, W, 2);
     // Kite rack.
@@ -512,7 +587,16 @@
     for (var i = 0; i < list.length; i++) {
       var h = list[i];
       if (ui.showAll || ui.hover === h.id) {
-        pill(c, h.x + h.w / 2, h.y - 14, h.label);
+        var ly = h.y - 14;
+        if (s.dialogue) {
+          // A pill the open dialogue panel (x 180-844, y 56-152) would cover
+          // flips below its hotspot instead of hiding behind the panel.
+          c.font = '600 13px system-ui, sans-serif';
+          var pw = c.measureText(h.label).width + 20;
+          var px = h.x + h.w / 2;
+          if (px - pw / 2 < 844 && px + pw / 2 > 180 && ly < 152 && ly + 24 > 56) ly = h.y + h.h + 10;
+        }
+        pill(c, h.x + h.w / 2, ly, h.label);
       } else if (h.kind === 'talk' || h.kind === 'exit') {
         // Small diamond marker so usable things read as usable.
         c.fillStyle = 'rgba(255,233,196,0.9)';
@@ -530,6 +614,8 @@
     if (s.scene === 'shop') drawShop(c, s, ui);
     else if (s.scene === 'jetty') drawJetty(c, s, ui);
     else drawRoof(c, s, ui);
+    grain(c);
+    vignette(c);
     walkPath(c, s);
     drawMira(c, s.mira.x, s.mira.y, ui.t, !!s.walk);
     hotspotLabels(c, s, ui);
