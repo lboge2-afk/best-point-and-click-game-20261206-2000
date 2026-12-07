@@ -204,6 +204,21 @@
     c.fillStyle = '#3a2415'; c.fillRect(660, 200, 90, 66);
     c.fillStyle = '#d8c8a0'; c.fillRect(667, 207, 76, 52);
     c.strokeStyle = '#5a4a3a'; c.beginPath(); c.moveTo(672, 250); c.lineTo(738, 214); c.stroke();
+    // Two more small framed charts fill the bare upper wall.
+    c.fillStyle = '#3a2415'; c.fillRect(262, 60, 84, 42);
+    c.fillStyle = '#e8dcc0'; c.fillRect(268, 66, 72, 30);
+    c.strokeStyle = '#7a5a3a'; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(274, 74); c.bezierCurveTo(292, 88, 306, 78, 332, 92); c.stroke();
+    c.fillStyle = '#3a2415'; c.fillRect(44, 120, 64, 46);
+    c.fillStyle = '#d8c8a0'; c.fillRect(50, 126, 52, 34);
+    c.strokeStyle = '#5a4a3a'; c.beginPath(); c.moveTo(54, 152); c.lineTo(98, 132); c.stroke();
+    // Low shelf with books under the big wall chart.
+    c.fillStyle = '#4a2c18'; c.fillRect(250, 262, 110, 8);
+    var shelfCols = ['#5c2e2e', '#31435c', '#2e4a2e', '#8a6b3a', '#6d452c'];
+    for (var sb = 0; sb < 5; sb++) {
+      c.fillStyle = shelfCols[sb];
+      c.fillRect(256 + sb * 20, 240 - (sb === 4 ? 6 : 0), 16, 22 + (sb === 4 ? 6 : 0));
+    }
     // Hanging rolled charts, jars on the shelf, coiled rope by the door.
     c.fillStyle = '#e8dcc0';
     c.fillRect(160, 100, 16, 70); c.fillRect(196, 108, 16, 62);
@@ -227,6 +242,17 @@
       c.fillStyle = 'rgba(255,240,210,0.35)'; // glass highlight
       c.beginPath(); c.arc(841 + i * 30, 127 + i * 48, 3, 0, 7); c.fill();
     }
+    // Books leaning on the middle shelf + one more jar on the bottom row.
+    var bookCols = ['#5c2e2e', '#2e4a2e', '#31435c', '#8a6b3a'];
+    for (var b = 0; b < 4; b++) {
+      c.fillStyle = bookCols[b];
+      c.fillRect(892 + b * 9, 162 + (b === 3 ? 4 : 0), 8, 26 - (b === 3 ? 4 : 0));
+    }
+    c.fillStyle = '#5c2e2e';
+    c.beginPath(); c.arc(922, 226, 8, 0, 7); c.fill();
+    c.fillRect(919, 214, 6, 5);
+    c.fillStyle = 'rgba(255,240,210,0.35)';
+    c.beginPath(); c.arc(919, 223, 2, 0, 7); c.fill();
     // Lantern hook.
     c.strokeStyle = '#2c1e12'; c.lineWidth = 4;
     c.beginPath(); c.moveTo(150, 180); c.lineTo(150, 200); c.stroke();
@@ -236,6 +262,12 @@
     }
     // Warm lamp glow around the hook.
     glow(c, 150, 220, 120, 'rgba(255,200,90,0.30)', 'rgba(255,180,60,0)');
+    // Second hanging lantern fills the gap between wall chart and shelf.
+    c.strokeStyle = '#2c1e12'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(780, 44); c.lineTo(780, 112); c.stroke();
+    c.fillStyle = '#2c2a26'; rr(c, 768, 112, 24, 34, 5); c.fill();
+    c.fillStyle = '#f7c948'; c.beginPath(); c.arc(780, 128, 6, 0, 7); c.fill();
+    glow(c, 780, 128, 90, 'rgba(255,200,90,0.22)', 'rgba(255,180,60,0)');
     // Floor.
     washV(c, 0, 440, W, 108, [[0, '#a87a48'], [1, '#7a5228']]);
     // Broken colour on the floor: warm ochre patch left, soft warm shadow right.
@@ -243,6 +275,21 @@
     glow(c, 850, 500, 240, 'rgba(60,32,24,0.08)', 'rgba(60,32,24,0)');
     c.fillStyle = '#6a4526';
     for (var f = 0; f < 8; f++) c.fillRect(0, 452 + f * 12, W, 2);
+    // Rug under the chart table, papers on the floor, a stool by the wall.
+    c.fillStyle = '#7a3a2a'; c.fillRect(348, 434, 344, 106);
+    c.strokeStyle = '#a86a4a'; c.lineWidth = 3; c.strokeRect(356, 442, 328, 90);
+    c.strokeStyle = 'rgba(232,220,200,0.35)'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(520, 452); c.lineTo(540, 487); c.lineTo(520, 522); c.lineTo(500, 487); c.closePath(); c.stroke();
+    c.fillStyle = '#e8dcc0';
+    c.save(); c.translate(366, 506); c.rotate(0.15); c.fillRect(-14, -9, 28, 18); c.restore();
+    c.save(); c.translate(662, 518); c.rotate(-0.2); c.fillRect(-14, -9, 28, 18); c.restore();
+    c.save(); c.translate(706, 496); c.rotate(0.4); c.fillRect(-12, -8, 24, 16); c.restore();
+    c.save(); c.translate(146, 522); c.rotate(-0.1); c.fillRect(-12, -8, 24, 16); c.restore();
+    // Stool: round seat + legs, left of the table.
+    c.fillStyle = '#4a2c18';
+    c.fillRect(232, 470, 6, 34); c.fillRect(258, 470, 6, 34); c.fillRect(244, 470, 6, 34);
+    c.fillStyle = '#6d452c';
+    c.beginPath(); c.ellipse(248, 468, 22, 7, 0, 0, 7); c.fill();
     // Warm light shaft from the Harbour Window, slanting down across the
     // floor — the room's second light source. Drawn before the table so
     // the table occludes its middle, like real light.
@@ -503,20 +550,26 @@
     }
   }
 
+  // The live pairing under the cursor ("Show Torn Fragment · Old Ferryman
+  // Bram"), shared by the bottom verb bar and the in-scene verb pill.
+  // Null when nothing is hovered.
+  function verbText(s, ui) {
+    if (!ui.hover) return null;
+    var h = S.hotspot(s.scene, ui.hover);
+    if (!h) return null;
+    var short = (S.ITEMS[s.selected] || {}).short || '';
+    if (h.kind === 'exit') return 'Go to ' + h.label;
+    if (h.kind === 'talk') return (s.selected === 'fragment' ? 'Show Torn Fragment · ' : 'Talk to ') + h.label;
+    if (h.kind === 'take') return 'Take the ' + h.label;
+    if (h.kind === 'look') return 'Examine ' + h.label;
+    return 'Use ' + short + ' · ' + h.label;
+  }
+
   // Context verb bar: names the exact action-object pairing under the
   // cursor, top-entry style ("Use Compass · Tide-Pools"). When no pairing
   // is active it falls back to the generic controls hint.
   function verbBar(c, s, ui) {
-    var text = 'Walk / Act — Click to stride · Right-Click: Examine · Keys [1-6]: Select item';
-    if (ui.hover) {
-      var h = S.hotspot(s.scene, ui.hover);
-      var short = (S.ITEMS[s.selected] || {}).short || '';
-      if (h.kind === 'exit') text = 'Go to ' + h.label;
-      else if (h.kind === 'talk') text = (s.selected === 'fragment' ? 'Show Torn Fragment · ' : 'Talk to ') + h.label;
-      else if (h.kind === 'take') text = 'Take the ' + h.label;
-      else if (h.kind === 'look') text = 'Examine ' + h.label;
-      else text = 'Use ' + short + ' · ' + h.label;
-    }
+    var text = verbText(s, ui) || 'Walk / Act — Click to stride · Right-Click: Examine · Keys [1-6]: Select item';
     c.font = '600 13px system-ui, sans-serif';
     var w = c.measureText(text).width + 24;
     rr(c, (W - w) / 2, 508, w, 28, 8);
@@ -686,6 +739,13 @@
           if (px - pw / 2 < 844 && px + pw / 2 > 180 && ly < 152 && ly + 24 > 56) ly = h.y + h.h + 10;
         }
         pill(c, h.x + h.w / 2, ly, h.label);
+        if (ui.hover === h.id) {
+          // Live verb line IN the scene, attached just above the label
+          // pill — the pairing reads where the action is, not detached
+          // at the bottom. Gold on dark so it reads as the cursor line.
+          var vt = verbText(s, ui);
+          if (vt) pill(c, h.x + h.w / 2, ly - 30, vt, '#1a1208', '#f2c96a');
+        }
       } else if (h.kind === 'talk' || h.kind === 'exit') {
         // Small diamond marker so usable things read as usable.
         c.fillStyle = 'rgba(255,233,196,0.9)';
