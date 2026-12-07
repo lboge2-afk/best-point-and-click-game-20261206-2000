@@ -34,6 +34,8 @@
       state.dialogue = r.dialogue;
       // Clear of the chart table so her full silhouette reads.
       state.mira = { x: 330, y: 455 };
+      // Mid-walk toward Bram so the dotted stride path reads in the shot.
+      state.walk = { x: 720, y: 455 };
       // Verb bar shows the exact pairing that opened this dialogue.
       state.selected = 'fragment';
       ui.hover = 'bram';
